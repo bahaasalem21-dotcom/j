@@ -1,0 +1,294 @@
+<title>هدية لقلبي</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* Layout: dusk-colored hero, then a single reading column: counter, reasons, memories, a letter that opens, a final surprise. */
+:root {
+  --bg: #f8f0f6;
+  --surface: #fffafd;
+  --fg: #2f1530;
+  --muted: #7b5a7c;
+  --accent: #c2305f;
+  --accent-2: #7a3b8f;
+  --line: #e8d3e3;
+  --hero-a: #3a1340;
+  --hero-b: #8b2a5b;
+  --hero-fg: #fff3f8;
+  --font-display: "Aref Ruqaa", "Amiri", serif;
+  --font-body: "Tajawal", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a0e1c; --surface: #2a1830; --fg: #f6e9f1; --muted: #c4a5c2;
+    --accent: #ff7aa2; --accent-2: #c79bf0; --line: #43284a;
+    --hero-a: #120a14; --hero-b: #4a1a3c; --hero-fg: #fff3f8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1a0e1c; --surface: #2a1830; --fg: #f6e9f1; --muted: #c4a5c2;
+  --accent: #ff7aa2; --accent-2: #c79bf0; --line: #43284a;
+  --hero-a: #120a14; --hero-b: #4a1a3c; --hero-fg: #fff3f8;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { direction: rtl; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 18px; line-height: 1.9;
+  margin: 0; overflow-x: hidden;
+}
+.wrap {
+  max-width: 44rem; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2 { font-family: var(--font-display); font-weight: 700; text-wrap: balance; margin: 0; line-height: 1.4; }
+h2 { font-size: clamp(1.9rem, 5vw, 2.5rem); color: var(--accent); }
+section { padding-block: 3.5rem 0.5rem; }
+.sub { color: var(--muted); margin: 0.25rem 0 1.75rem; }
+
+/* hero */
+.hero {
+  background: linear-gradient(165deg, var(--hero-a), var(--hero-b));
+  color: var(--hero-fg);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 4rem);
+  padding-bottom: 4.5rem; position: relative; overflow: hidden;
+}
+.hero .wrap { position: relative; z-index: 1; }
+.kicker { letter-spacing: 0.08em; font-size: 0.95rem; opacity: 0.8; margin: 0 0 1rem; }
+.hero h1 { font-size: clamp(2.8rem, 11vw, 5.2rem); }
+.hero p.lead { font-size: 1.25rem; max-width: 30rem; margin: 1.25rem 0 2rem; opacity: 0.92; }
+.btn {
+  font: inherit; font-weight: 700; cursor: pointer; border: 0;
+  background: var(--hero-fg); color: var(--hero-b);
+  padding: 0.7rem 1.6rem; border-radius: 999px;
+}
+.btn:focus-visible, .letter-toggle:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.stars { position: absolute; inset: 0; pointer-events: none; }
+.stars i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--hero-fg); opacity: 0.5; animation: tw 4s ease-in-out infinite; }
+@keyframes tw { 50% { opacity: 0.1; } }
+
+/* counter */
+.counter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+.counter div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 0.5rem; text-align: center; }
+.counter b { display: block; font-family: var(--font-display); font-size: clamp(1.6rem, 7vw, 2.4rem); color: var(--accent); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.counter span { font-size: 0.9rem; color: var(--muted); }
+
+/* reasons */
+.reasons { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.9rem; }
+.reasons li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.2rem; min-width: 0; }
+.reasons strong { display: block; color: var(--accent-2); font-family: var(--font-display); font-size: 1.25rem; line-height: 1.6; }
+.reasons span { color: var(--muted); font-size: 0.98rem; line-height: 1.8; display: block; }
+
+/* memories */
+.mem { border-inline-start: 2px solid var(--line); padding-inline-start: 1.4rem; margin: 0; list-style: none; }
+.mem li { position: relative; padding-bottom: 1.6rem; }
+.mem li::before { content: ""; position: absolute; inset-inline-start: calc(-1.4rem - 7px); top: 0.7rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+.mem time { color: var(--accent-2); font-weight: 700; font-size: 0.95rem; }
+.mem p { margin: 0; }
+
+/* letter */
+.letter-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%;
+  font: inherit; text-align: start; cursor: pointer; color: var(--fg);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.3rem;
+}
+.letter-toggle strong { font-family: var(--font-display); font-size: 1.4rem; color: var(--accent); }
+.letter-toggle .chev { transition: transform .3s; color: var(--accent-2); }
+.letter-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.letter { background: var(--surface); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 14px 14px; padding: 1.5rem 1.4rem; margin-top: -8px; }
+.letter p { margin: 0 0 1rem; }
+.letter p:last-child { margin: 0; color: var(--accent); font-family: var(--font-display); font-size: 1.5rem; }
+
+/* finale */
+.finale { text-align: center; padding-block: 4rem 5rem; }
+.finale .big { font-family: var(--font-display); font-size: clamp(2rem, 8vw, 3.4rem); color: var(--accent); min-height: 1.4em; margin: 1.2rem 0 0; text-wrap: balance; }
+.heart-btn {
+  font: inherit; cursor: pointer; border: 0; width: 5.5rem; height: 5.5rem; border-radius: 50%;
+  background: var(--accent); color: #fff; font-size: 2.4rem; line-height: 1;
+  animation: beat 1.6s ease-in-out infinite;
+}
+.heart-btn:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 4px; }
+@keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(1); } 45% { transform: scale(1.08); } }
+.float-heart { position: fixed; bottom: -2rem; z-index: 20; color: var(--accent); pointer-events: none; animation: rise var(--d, 5s) ease-in forwards; }
+@keyframes rise { to { transform: translateY(-110vh) rotate(var(--r, 20deg)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .heart-btn, .stars i { animation: none; }
+  .float-heart { animation-duration: 0.01s; }
+}
+@media (max-width: 480px) { body { font-size: 17px; } .counter { gap: 0.5rem; } }
+</style>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker" id="kicker">إلى فيبو</p>
+    <h1 id="herName">فيبو</h1>
+    <p class="lead">عملتلك المكان ده مخصوص، عشان أقولك اللي جوايا بهدوء وصراحة.</p>
+    <button class="btn" id="goBtn" type="button">اتفضلي</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="together">
+    <h2>من يوم ما اتعرفنا</h2>
+    <p class="sub">من 17 أغسطس 2026، أول يوم شفتك فيه.</p>
+    <div class="counter" id="counter" aria-live="off">
+      <div><b id="cY">0</b><span>سنة</span></div>
+      <div><b id="cM">0</b><span>شهر</span></div>
+      <div><b id="cD">0</b><span>يوم</span></div>
+      <div><b id="cH">0</b><span>ساعة</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>بحبك عشان</h2>
+    <p class="sub">مش كل الأسباب، دي بس اللي لحقت أكتبها.</p>
+    <ul class="reasons" id="reasons"></ul>
+  </section>
+
+  <section>
+    <h2>ذكرياتنا</h2>
+    <p class="sub">لحظات مش هتتنسي.</p>
+    <ol class="mem" id="mem"></ol>
+  </section>
+
+  <section>
+    <h2>جواب ليكي</h2>
+    <p class="sub">افتحيه لما تكوني لوحدك.</p>
+    <button class="letter-toggle" id="ltBtn" type="button" aria-expanded="false" aria-controls="letter">
+      <strong>جواب من قلبي</strong><span class="chev" aria-hidden="true">▼</span>
+    </button>
+    <div class="letter" id="letter" hidden></div>
+  </section>
+
+  <section class="finale">
+    <h2>في حاجة أخيرة</h2>
+    <p class="sub">دوسي على القلب.</p>
+    <button class="heart-btn" id="heartBtn" type="button" aria-label="دوسي على القلب">♥</button>
+    <p class="big" id="finalMsg" aria-live="polite"></p>
+  </section>
+</main>
+
+<script>
+/* ===== عدّلي هنا: كل النصوص والتاريخ في المكان ده بس ===== */
+var CONFIG = {
+  name: "فيبو",
+  startDate: "2026-08-17T00:00:00",     // أول مرة اتقابلنا
+  reasons: [
+    ["عيونك", "بتبص فيها وبنسى أي حاجة تانية."],
+    ["ضحكتك", "أول ما بسمعها يومي بيتظبط."],
+    ["حنيتك", "بتحسسي اللي حواليكي إنهم مهمين، وأنا أولهم."],
+    ["شكلك", "حلو من برة زي ما إنتِ حلوة من جوه."],
+    ["إننا شبه بعض", "في حاجات كتير أوي، حتى اللي مش بنقولها."],
+    ["كل حاجة فيكي", "من أصغر تفصيلة لأكبرها، أنا بحبك كلك."]
+  ],
+  memories: [
+    ["17 أغسطس 2026", "أول مرة اتقابلنا. يوم عادي بدأ يبقى مش عادي."],
+    ["بعدها", "اتعرفنا أكتر وبقينا صحاب، وقربنا من بعض أوي واكتشفنا إننا شبه بعض في حاجات كتير."],
+    ["لما بعدنا شوية", "اتقابلنا كذا مرة وبعدين بعدنا، وساعتها حسيت إن مشاعري اتحركت."],
+    ["لما رجعنا", "اتقابلنا تاني وقلتلك على اللي جوايا بصراحة."],
+    ["يوم الهدية", "جبتلك هدية وفرحتي بيها، وفرحتك كانت أحلى من الهدية نفسها."]
+  ],
+  letter: [
+    "فيبو، من يوم 17 أغسطس وفي حاجة حلوة دخلت حياتي ومكانتش موجودة قبل كده.",
+    "بدأنا صحاب، وقربنا من بعض لحد ما اكتشفت إننا شبه بعض في حاجات كتير أوي. وفي فترة بعدنا فيها، فهمت إن قلبي اتحرك ناحيتك.",
+    "رجعنا اتقابلنا وقلتلك على اللي جوايا. أنا مش مستعجل على أي رد، ومش عايزك تحسي بأي ضغط. اللي يريحك هو اللي يريحني.",
+    "وفرحتك بالهدية كانت أحلى حاجة شفتها. أنا بحبك بجد، ونفسي ربنا يكتبك من نصيبي، وأيًا كان اللي هيحصل، إنتِ غالية عندي وصداقتنا حاجة كبيرة بالنسبالي."
+  ],
+  closing: "أنا هنا، وبحبك بصدق ♥",
+  signature: "من واحد بيحبك بصدق"
+};
+/* ========================================================= */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  $("herName").textContent = CONFIG.name;
+
+  // نجوم الخلفية
+  var st = $("stars");
+  for (var i = 0; i < 28; i++) {
+    var s = document.createElement("i");
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.animationDelay = (Math.random() * 4) + "s";
+    st.appendChild(s);
+  }
+
+  // العدّاد
+  function tick() {
+    var start = new Date(CONFIG.startDate), now = new Date();
+    if (isNaN(start) || start > now) { return; }
+    var y = now.getFullYear() - start.getFullYear();
+    var m = now.getMonth() - start.getMonth();
+    var d = now.getDate() - start.getDate();
+    if (d < 0) { m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+    if (m < 0) { y--; m += 12; }
+    var h = now.getHours();
+    $("cY").textContent = y; $("cM").textContent = m; $("cD").textContent = d; $("cH").textContent = h;
+  }
+  tick(); setInterval(tick, 60000);
+
+  // أسباب
+  var rl = $("reasons");
+  CONFIG.reasons.forEach(function (r) {
+    var li = document.createElement("li");
+    li.innerHTML = "<strong></strong><span></span>";
+    li.firstChild.textContent = r[0]; li.lastChild.textContent = r[1];
+    rl.appendChild(li);
+  });
+
+  // ذكريات
+  var ml = $("mem");
+  CONFIG.memories.forEach(function (r) {
+    var li = document.createElement("li");
+    li.innerHTML = "<time></time><p></p>";
+    li.firstChild.textContent = r[0]; li.lastChild.textContent = r[1];
+    ml.appendChild(li);
+  });
+
+  // الجواب
+  var lt = $("letter");
+  CONFIG.letter.forEach(function (t) {
+    var p = document.createElement("p"); p.textContent = t; lt.appendChild(p);
+  });
+  var sig = document.createElement("p"); sig.textContent = CONFIG.signature; lt.appendChild(sig);
+  $("ltBtn").addEventListener("click", function () {
+    var open = this.getAttribute("aria-expanded") === "true";
+    this.setAttribute("aria-expanded", String(!open));
+    lt.hidden = open;
+  });
+
+  $("goBtn").addEventListener("click", function () {
+    $("together").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  });
+
+  // قلوب طايرة
+  function burst(n) {
+    for (var i = 0; i < n; i++) {
+      (function (i) {
+        setTimeout(function () {
+          var h = document.createElement("span");
+          h.className = "float-heart"; h.textContent = "♥";
+          h.style.left = Math.random() * 96 + "%";
+          h.style.fontSize = (16 + Math.random() * 30) + "px";
+          h.style.setProperty("--d", (4 + Math.random() * 3) + "s");
+          h.style.setProperty("--r", (Math.random() * 60 - 30) + "deg");
+          document.body.appendChild(h);
+          setTimeout(function () { h.remove(); }, 7500);
+        }, reduce ? 0 : i * 110);
+      })(i);
+    }
+  }
+  $("heartBtn").addEventListener("click", function () {
+    $("finalMsg").textContent = CONFIG.closing;
+    burst(reduce ? 6 : 36);
+  });
+})();
+</script>
